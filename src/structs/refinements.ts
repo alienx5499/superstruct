@@ -115,8 +115,9 @@ export function size<
 
   return refine(struct, 'size', (value) => {
     if (typeof value === 'number' || value instanceof Date) {
+      const time = value.valueOf()
       return (
-        (min <= value && value <= max) ||
+        (min <= time && time <= max) ||
         `${expected} ${of} but received \`${value}\``
       )
     } else if (value instanceof Map || value instanceof Set) {
